@@ -40,6 +40,8 @@ const audioRuntime = {
 // INICIALIZACIÓN
 // ============================================
 
+let countdownTimerId = null;
+
 document.addEventListener('DOMContentLoaded', () => {
   hydrateStaticText();
   initStarfield();
@@ -47,10 +49,116 @@ document.addEventListener('DOMContentLoaded', () => {
   initAudioElement();
   updateHeaderDaysPill();
 
-  if (state.entered) {
-    showMainDirectly();
+  if (isUniverseLocked()) {
+    startCountdownGate();
+  } else {
+    revealUnlockedEntry();
   }
 });
+
+function getUnlockTimestamp() {
+  const cfg = matiUniverse.unlockConfig;
+  if (!cfg || !cfg.enabled || !cfg.unlockAt) return 0;
+  const ts = new Date(cfg.unlockAt).getTime();
+  return Number.isFinite(ts) ? ts : 0;
+}
+
+function isLocalPreviewMode() {
+  const host = window.location.hostname;
+  const isLocal = host === 'localhost' || host === '127.0.0.1';
+  if (!isLocal) return false;
+  return new URLSearchParams(window.location.search).get('preview') === '1';
+}
+
+function isUniverseLocked() {
+  if (isLocalPreviewMode()) return false;
+  const unlockTs = getUnlockTimestamp();
+  return unlockTs > 0 && Date.now() < unlockTs;
+}
+
+function startCountdownGate() {
+  const cfg = matiUniverse.unlockConfig;
+  const lockScreen = document.getElementById('countdownScreen');
+  const welcome = document.getElementById('welcomeScreen');
+  const main = document.getElementById('mainContainer');
+  const finale = document.getElementById('finaleModal');
+
+  if (welcome) welcome.hidden = true;
+  if (main) main.hidden = true;
+  if (finale) finale.hidden = true;
+  if (!lockScreen) return;
+
+  const eyebrowEl = document.getElementById('countdownEyebrow');
+  const titleEl = document.getElementById('countdownTitle');
+  const msgEl = document.getElementById('countdownMessage');
+  const targetEl = document.getElementById('countdownTargetLabel');
+
+  if (eyebrowEl && cfg.eyebrow) eyebrowEl.textContent = cfg.eyebrow;
+  if (titleEl && cfg.title) titleEl.textContent = cfg.title;
+  if (msgEl && cfg.message) msgEl.textContent = cfg.message;
+  if (targetEl && cfg.targetLabel) targetEl.textContent = cfg.targetLabel;
+
+  lockScreen.hidden = false;
+  updateCountdownDigits();
+
+  if (countdownTimerId) clearInterval(countdownTimerId);
+  countdownTimerId = setInterval(() => {
+    if (!isUniverseLocked()) {
+      clearInterval(countdownTimerId);
+      countdownTimerId = null;
+      unlockAndRevealUniverse();
+      return;
+    }
+    updateCountdownDigits();
+  }, 500);
+}
+
+function updateCountdownDigits() {
+  const unlockTs = getUnlockTimestamp();
+  const remainingMs = Math.max(0, unlockTs - Date.now());
+  const totalSeconds = Math.ceil(remainingMs / 1000);
+
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const hEl = document.getElementById('cdHours');
+  const mEl = document.getElementById('cdMinutes');
+  const sEl = document.getElementById('cdSeconds');
+
+  if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+  if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+  if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
+}
+
+function unlockAndRevealUniverse() {
+  const lockScreen = document.getElementById('countdownScreen');
+  updateHeaderDaysPill();
+
+  if (!lockScreen || lockScreen.hidden) {
+    revealUnlockedEntry();
+    return;
+  }
+
+  lockScreen.classList.add('is-leaving');
+  setTimeout(() => {
+    lockScreen.hidden = true;
+    lockScreen.classList.remove('is-leaving');
+    revealUnlockedEntry();
+  }, 560);
+}
+
+function revealUnlockedEntry() {
+  const lockScreen = document.getElementById('countdownScreen');
+  const welcome = document.getElementById('welcomeScreen');
+  if (lockScreen) lockScreen.hidden = true;
+
+  if (state.entered) {
+    showMainDirectly();
+  } else if (welcome) {
+    welcome.hidden = false;
+  }
+}
 
 function loadState() {
   try {
@@ -1120,7 +1228,7 @@ function initAudioElement() {
   if (matiUniverse.songConfig.audioPath) {
     audio.src = matiUniverse.songConfig.audioPath;
     audioRuntime.ready = true;
-    audioRuntime.fileName = 'Audio configurado';
+    audioRuntime.fileName = matiUniverse.songConfig.trackLabel || 'Audio configurado';
   }
 
   audio.addEventListener('timeupdate', syncAudioPlayerUI);
@@ -1128,6 +1236,15 @@ function initAudioElement() {
   audio.addEventListener('play', syncAudioPlayerUI);
   audio.addEventListener('pause', syncAudioPlayerUI);
   audio.addEventListener('ended', syncAudioPlayerUI);
+  audio.addEventListener('error', () => {
+    if (!audio.getAttribute('src')) return;
+    audioRuntime.ready = false;
+    syncAudioPlayerUI();
+    const statusEl = document.getElementById('songStatusText');
+    if (statusEl) {
+      statusEl.textContent = 'No se pudo cargar el audio configurado.';
+    }
+  });
 }
 
 function formatAudioTime(seconds) {
@@ -1291,7 +1408,7 @@ function renderSongSection(container) {
       }
       if (matiUniverse.songConfig.audioPath) {
         audio.src = matiUniverse.songConfig.audioPath;
-        audioRuntime.fileName = 'Audio configurado';
+        audioRuntime.fileName = matiUniverse.songConfig.trackLabel || 'Audio configurado';
         audioRuntime.ready = true;
       } else {
         audio.removeAttribute('src');

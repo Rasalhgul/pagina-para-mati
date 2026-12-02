@@ -18,6 +18,16 @@ const matiUniverse = {
     anniversaryLabel: "3 de octubre de 2026"
   },
 
+  unlockConfig: {
+    enabled: true,
+    // Se activa a las 12:00 de la noche al iniciar el 3 de diciembre de 2026 (-03:00)
+    unlockAt: "2026-12-03T00:00:00-03:00",
+    eyebrow: "PARA MATI · MI KOALITA 🖤",
+    title: "Falta poquito para nuestro 3",
+    message: "Todo lo que preparé para ti está guardado bajo estas estrellas. Cuando el reloj marque las 12:00 y empiece el 3, nuestro universo se abrirá para ti.",
+    targetLabel: "03 · 12 · 2026 · 00:00"
+  },
+
   sectionsOrder: [
     { id: "universo", label: "Nuestro universo", icon: "✦" },
     { id: "videojuegos", label: "Videojuegos", icon: "◈" },
@@ -221,40 +231,70 @@ const matiUniverse = {
     subtitle: "Palabras escritas sin prisa para ti, Mati. Toca el sobre para abrir las cartas o desliza los mensajes.",
     letters: [
       {
-        title: "Carta I · Desde aquel 18 de septiembre",
-        body: `Querido Mati,
+        title: "Carta I · Para mi MUNDO",
+        body: `Mi Mati, mi negrito, mi chococalotito, mi hombrecito bello:
 
-A veces pienso en lo especial que fue el 18 de septiembre de 2026, el día en que tuvimos nuestra primera conversación. No hacía falta adivinar todo lo que vendría después para notar que hablar contigo tenía algo distinto, algo cálido y tranquilo.
+No sé cómo empezar a explicarte todo lo que siento por ti, porque hay tantas cosas que quisiera decirte y tantas emociones que me provocas que, incluso escribiendo, siento que no me alcanza. A veces me gustaría poder sacarte por un ratito todo lo que llevo dentro y dejarte verlo, para que entendieras que cuando te digo que eres mi MUNDO no lo digo por decir algo bonito. Lo digo porque realmente ocupas un lugar en mi vida que nadie más podría ocupar de la misma manera.
 
-Y cuando llegó el 3 de octubre de 2026 y comenzó oficialmente lo nuestro, sentí una certeza muy bonita: que quería cuidarte, conocerte cada día más y construir contigo un espacio donde siempre puedas ser tú.
+Desde aquel 18 de septiembre, cuando comenzamos a hablar, nunca imaginé que terminarías convirtiéndote en alguien tan importante para mí. No sabía que aquella conversación iba a ser el comienzo de algo que hoy cuido tanto, de alguien a quien terminaría extrañando incluso después de haber pasado horas hablando, de alguien cuya voz podría escuchar una y otra vez sin cansarme. Y llegó el 3 de octubre, nuestro día, ese momento en el que dejamos de imaginar lo que podríamos ser y comenzamos a construir lo que somos.
 
-Gracias por existir con esa mezcla tan tuya de calma, ternura y oscuridad elegante.
+Mi niño, estoy enamorado de ti. De ti cuando estás contento, cuando haces tus ocurrencias, cuando me cuentas cualquier cosita, cuando te emocionas por algo y cuando simplemente eres tú sin intentar demostrar nada. Estoy enamorado de esa persona que existe detrás de la pantalla, de ese Mati al que quiero conocer todavía más, al que quiero abrazar y al que quisiera poder mirar a los ojos mientras le digo cuánto lo amo.
 
-Con todo mi cariño,
-Para ti, mi koalita 🖤`
+Y ojalá pudieras verte con mis ojos, mi koalita. Ojalá pudieras entender lo precioso que eres para mí, cuánto valoro tu existencia y lo afortunado que me siento de poder llamarte mi amor. No necesitas hacer algo extraordinario para que te ame. No necesitas tener siempre una sonrisa, encontrar las palabras perfectas ni estar bien todos los días. Yo no me enamoré de una versión perfecta de ti. Me enamoré de Mati, de mi niño, de mi hombrecito bello.
+
+Quiero que sepas que detrás de cada te amo hay muchísimo más de lo que puedo escribir. Hay ganas de cuidarte, de escucharte, de aprender a entenderte, de conocer cada parte de ti y de seguir descubriendo cosas que todavía no conozco. Hay un corazón que te piensa, que te extraña y que, a pesar de la distancia, encuentra en ti a una de sus razones más bonitas para sonreír.
+
+No sé si algún día conseguiré explicarte completamente lo que significas para mí, pero quiero pasar muchísimo tiempo intentándolo. Porque eres tú a quien quiero contarle mis tonterías, tú a quien quiero buscar al terminar mis días, tú con quien quiero compartir mis alegrías y tú a quien quiero encontrar cuando imagine mi futuro.
+
+Te amo, mi MUNDO. Y qué bonito que, entre tantas personas, la vida me haya permitido coincidir contigo.`
       },
       {
-        title: "Carta II · Todo lo que adoro de ti",
-        body: `Mi koalita,
+        title: "Carta II · Mi koalita precioso",
+        body: `Mi koalita precioso:
 
-Me encanta descubrir y abrazar cada pequeño detalle que forma parte de ti: tu gusto por el color negro, la atmósfera nocturna de la música que escuchas, tus ratos jugando Minecraft o Brawl Stars, tu amor por los gatitos y esas ganas bonitas de preparar pastelitos y repostería.
+Hay algo que me duele y me emociona al mismo tiempo, y es pensar en todas las cosas que todavía no hemos podido hacer juntos. Porque te tengo en mi vida, puedo escucharte, puedo verte, puedo compartir mis días contigo, pero hay una parte de mí que sigue deseando muchísimo más. Desea tenerte aquí, poder acercarme a ti y dejar de imaginar cómo sería abrazarte porque finalmente podría hacerlo.
 
-También me da mucha paz saber que disfrutas cosas tan auténticas como salir a caminar, comer una buena pizza o simplemente dormir profundo y descansar.
+No sabes cuántas veces he pensado en ese primer abrazo. Me imagino acercándome a ti, rodeándote con mis brazos y quedándome ahí, sin apuro, sintiendo que por fin tengo cerquita a ese hombrecito al que tantas veces he extrañado desde este lado de una pantalla. Me imagino dándote un besito, acariciándote y mirándote con esa felicidad que seguramente no podría disimular. Quizás hasta me ponga llorón, porque después de tantas ganas de estar contigo, tenerte frente a mí sería muchísimo para mi corazoncito.
 
-No quiero cambiar nada de quien eres; solo quiero seguir acompañándote y sumando momentos reales a tu lado.
+Y no quiero solamente los momentos grandes, mi negrito. Quiero absolutamente esas pequeñas cosas que construyen una vida juntos. Quiero caminar contigo, salir a comer pizza, acompañarte mientras haces tus pastelitos, verte disfrutar de las cosas que te gustan, jugar contigo y reírnos por cualquier tontería. Quiero que tengamos días en los que no necesitemos hacer absolutamente nada especial, porque simplemente estar juntos ya será suficiente.
 
-Siempre contigo ✦`
+Quiero despertarme y saber que estás ahí. Quiero verte dormir, molestarte un poquito, darte besos cuando menos te lo esperes y abrazarte cuando te acerques a mí. Quiero esas noches en las que podamos quedarnos dormidos juntitos, sin depender de una llamada para sentirnos cerca. Quiero poder decirte buenas noches con un beso de verdad y abrir los ojos por la mañana sabiendo que todavía estás a mi lado.
+
+A veces la distancia hace que uno se dé cuenta de cuánto puede llegar a extrañar hasta lo que todavía no ha vivido. Yo extraño cosas que aún no suceden contigo. Extraño caminar de tu mano, preparar algo rico juntos, hacerte cariño y tenerte cerquita mientras hacemos nuestras cosas. Y aunque todavía no podamos vivirlas, quiero seguir guardando todas esas ilusiones para cuando llegue nuestro momento.
+
+Mi chococalotito, no quiero que nuestro amor se quede solamente en palabras bonitas y llamadas interminables. Quiero que algún día podamos mirar atrás y recordar todo lo que atravesamos para llegar a estar juntitos. Quiero que nos riamos de lo mucho que nos extrañábamos y que podamos agradecer que seguimos eligiéndonos.
+
+Hasta que llegue ese día, quiero seguir encontrándote en mis noches, en mis pensamientos y en cada pequeño espacio de mis días.
+
+Porque no es solamente que quiera verte, mi amor. Es que quiero compartir mi vida contigo. Quiero que seas tú quien esté ahí cuando los días sean bonitos y cuando sean difíciles. Quiero que tengamos historias que todavía no existen y recuerdos que algún día podamos contar abrazados.
+
+Te espero con todo el amor que tengo, mi niño. Y cuando por fin pueda abrazarte, espero que entiendas que ese abrazo lleva dentro todas las veces que soñé con tenerte así.`
       },
       {
-        title: "Carta III · Algún día juntitos",
-        body: `Mati,
+        title: "Carta III · Nuestro futuro juntos",
+        body: `Para mi papi negro, mi godo, mi hombrecito bello, mi MUNDO:
 
-Pienso mucho en lo sencillo y hermoso que sería compartir lo cotidiano contigo: caminar de la mano sin mirar la hora, entrar a la cocina para preparar pastelitos o una cena tranquila, y al final del día dormir abrazados sabiendo que estamos en casa el uno con el otro.
+Cuando pienso en nosotros y en todo lo que quiero vivir contigo, no me imagino una historia donde todo sea perfecto. No me imagino dos personas que nunca se equivoquen, que nunca tengan días malos o que siempre sepan qué decir. Me imagino algo mucho más importante: dos personas que se aman, que se conocen, que aprenden una de la otra y que, a pesar de las dificultades, siguen encontrando motivos para construir algo bonito.
 
-Mientras seguimos sumando días desde nuestro 3 de octubre de 2026, quiero que guardes este pequeño universo como un recordatorio de lo importante que eres para mí.
+Yo quiero eso contigo, Mati. Quiero aprender a ser una mejor pareja para ti, conocer esas pequeñas cosas que te hacen sentir amado, entender cómo acompañarte cuando lo necesites y aprender a escucharte incluso cuando no tenga una respuesta. No quiero que sientas que tienes que esconder partes de ti conmigo. Quiero que tengas la confianza de mostrarte tal como eres, porque no quiero conocer solamente lo que resulta sencillo de amar. Quiero conocerte de verdad, con tu historia, tus sentimientos, tus sueños, tus miedos y todas esas pequeñas partes que te hacen ser quien eres.
 
-En este mundo, somos tú y yo.
-IN THIS WORLD IT'S JUST US 🖤`
+Sé que todavía tenemos mucho por aprender. Habrá momentos en los que no nos entendamos a la primera, en los que tengamos que conversar, reconocer errores y encontrar la manera de hacerlo mejor. Pero quiero que recuerdes algo: para mí, amar también significa tener la disposición de cuidar lo que estamos construyendo. No quiero que nuestras dificultades se conviertan en motivos para olvidar todo lo bonito que existe entre nosotros.
+
+Mi negrito, quiero un futuro donde podamos hacer planes sin tener que pensar primero en la distancia. Quiero que tengamos nuestro espacio, nuestras costumbres, nuestras pequeñas discusiones por tonterías y nuestras reconciliaciones llenas de cariño. Quiero que tengamos un hogar donde podamos descansar, reírnos, preparar comida, hacer pastelitos, jugar y disfrutar de esas tardes en las que el único plan sea estar juntitos.
+
+Quiero conocer cada una de tus sonrisas de cerca. Quiero celebrar tus logros, emocionarme contigo por las cosas que consigas y verte cumplir esos sueños que llevas dentro. Quiero ser parte de tus días y que tú también seas parte de los míos. No quiero que seamos solamente dos personas que se aman desde lejos; quiero que algún día podamos compartir la vida que tantas veces imaginamos.
+
+Y hay algo que quiero decirte especialmente: no quiero que nunca pienses que eres difícil de amar. No tienes que ganarte mi cariño siendo siempre fuerte, estando siempre disponible o haciendo todo bien. Eres mi Mati, mi koalita, mi niño, y hay muchísimo amor en la manera en que te miro y en todo lo que deseo construir contigo.
+
+Cuando te digo que quiero un futuro a tu lado, no estoy hablando de una fantasía bonita que digo porque estoy enamorado. Estoy hablando de las ganas reales de compartir contigo los días comunes, las responsabilidades, los cambios, los planes y todo aquello que implica elegir una vida junto a alguien.
+
+Y si algún día llegamos a mirar hacia atrás desde nuestro hogar, quisiera poder abrazarte y decirte que valió la pena cada llamada, cada noche de espera y cada esfuerzo que hicimos para encontrarnos.
+
+No necesito que el mundo nos regale una historia perfecta. Me basta con que sigamos construyendo una historia nuestra, con amor, paciencia, sinceridad y esas ganas tan grandes de no soltar lo que significa tanto para ambos.
+
+Te amo, mi MUNDO. Mi negrito, mi chococalotito, mi hombrecito bello. Gracias por ser tú y por permitirme ser parte de tu vida.
+
+No sé exactamente cómo será cada capítulo que viene, pero hay algo que sí tengo claro: cuando pienso en el futuro que deseo, apareces tú.`
       }
     ],
     notes: [
@@ -270,10 +310,8 @@ IN THIS WORLD IT'S JUST US 🖤`
   },
 
   songConfig: {
-    // Cuando tengas el archivo de audio correcto, colócalo en la carpeta music/
-    // y escribe su ruta aquí (por ejemplo: "music/nuestra-cancion.mp3").
-    // Mientras esté en null, no se reproducirá ningún audio no proporcionado.
-    audioPath: null,
-    caption: "Espacio reservado para nuestra canción. Puedes añadir el archivo oficial en la carpeta music/ cuando quieras o cargar un audio desde tu dispositivo para escucharlo aquí."
+    audioPath: "music/as-it-was.mp3",
+    trackLabel: "Harry Styles - As It Was",
+    caption: "Nuestra canción está lista para sonar cuando presiones reproducir."
   }
 };

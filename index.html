@@ -21,8 +21,41 @@
   <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
   <div class="silver-moon" aria-hidden="true"></div>
 
+  <!-- Pantalla de Bloqueo / Cuenta Regresiva hasta las 00:00 del día 3 -->
+  <section class="welcome-screen countdown-screen" id="countdownScreen" hidden aria-label="Cuenta regresiva para Mati">
+    <div class="welcome-card countdown-card">
+      <div class="welcome-eyebrow" id="countdownEyebrow">PARA MATI · MI KOALITA 🖤</div>
+
+      <div class="countdown-lock-icon" aria-hidden="true">☾ ✦ ☽</div>
+      <h1 class="countdown-title" id="countdownTitle">Falta poquito para nuestro 3</h1>
+
+      <div class="countdown-grid" role="timer" aria-live="polite">
+        <div class="countdown-box">
+          <span class="countdown-num" id="cdHours">00</span>
+          <span class="countdown-unit">Horas</span>
+        </div>
+        <div class="countdown-sep" aria-hidden="true">:</div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cdMinutes">00</span>
+          <span class="countdown-unit">Minutos</span>
+        </div>
+        <div class="countdown-sep" aria-hidden="true">:</div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cdSeconds">00</span>
+          <span class="countdown-unit">Segundos</span>
+        </div>
+      </div>
+
+      <div class="welcome-dates" id="countdownTargetLabel">03 · 12 · 2026 · 00:00</div>
+
+      <p class="welcome-intro countdown-message" id="countdownMessage">
+        Todo lo que preparé para ti está guardado bajo estas estrellas. Cuando el reloj marque las 12:00 y empiece el 3, nuestro universo se abrirá para ti.
+      </p>
+    </div>
+  </section>
+
   <!-- Pantalla de Bienvenida -->
-  <section class="welcome-screen" id="welcomeScreen" aria-label="Bienvenida para Mati">
+  <section class="welcome-screen" id="welcomeScreen" hidden aria-label="Bienvenida para Mati">
     <div class="welcome-card">
       <div class="welcome-eyebrow">PARA MATI · MI KOALITA 🖤</div>
 
@@ -123,7 +156,7 @@
     </div>
   </div>
 
-  <!-- Audio (sin fuente por defecto hasta que se proporcione el archivo correcto) -->
+  <!-- Reproductor de audio de nuestra canción -->
   <audio id="songAudio" preload="metadata"></audio>
 
   <script src="data/content.js"></script>
