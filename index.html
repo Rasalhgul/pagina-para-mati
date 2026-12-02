@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Mati 🖤 · In This World It's Just Us</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Lienzo de estrellas nocturnas -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Atmósfera nocturna y luna plateada -->
+  <div class="night-vignette" aria-hidden="true"></div>
+  <div class="ambient-glow glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
+  <div class="silver-moon" aria-hidden="true"></div>
+
+  <!-- Pantalla de Bienvenida -->
+  <section class="welcome-screen" id="welcomeScreen" aria-label="Bienvenida para Mati">
+    <div class="welcome-card">
+      <div class="welcome-eyebrow">PARA MATI · MI KOALITA 🖤</div>
+
+      <div class="phrase-showcase">
+        <span class="phrase-sparkle" aria-hidden="true">✦</span>
+        <h1 class="special-phrase-hero" id="welcomePhrase">IN THIS WORLD IT'S JUST US</h1>
+        <div class="phrase-divider" aria-hidden="true"></div>
+        <p class="phrase-spanish-hero" id="welcomeSpanishPhrase">
+          En medio de todo el ruido del mundo, mi lugar favorito es este silencio contigo.
+        </p>
+      </div>
+
+      <div class="welcome-dates">
+        <span>18 · 09 · 2026</span>
+        <span class="dot-sep">✦</span>
+        <span>03 · 10 · 2026</span>
+      </div>
+
+      <p class="welcome-intro">
+        Un pequeño universo oscuro, cálido y plateado creado exclusivamente para ti.
+      </p>
+
+      <button class="btn-primary-silver" id="enterUniverseBtn" type="button">
+        <span>Entrar a nuestro universo</span>
+        <span aria-hidden="true">✦</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Contenedor Principal -->
+  <div class="main-shell" id="mainContainer" hidden>
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <span class="brand-mark">🖤</span>
+        <div>
+          <div class="brand-title">Para Mati</div>
+          <div class="brand-sub">In this world it's just us</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="anniversary-pill" id="headerDaysPill">Desde el 03/10/2026</div>
+        <button class="btn-ghost-silver" id="openFinaleBtn" type="button" title="Ver cierre especial">
+          <span>Cierre ✦</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="section-nav" id="mainMenu" aria-label="Secciones del universo">
+      <!-- Botones generados dinámicamente desde script.js -->
+    </nav>
+
+    <main class="content-stage" id="contentStage">
+      <div class="content-area" id="contentArea">
+        <!-- Contenido dinámico de cada sección -->
+      </div>
+
+      <footer class="journey-bar" id="journeyBar">
+        <button class="btn-ghost-silver" id="prevSectionBtn" type="button">← Anterior</button>
+        <div class="journey-dots" id="journeyDots" aria-hidden="true"></div>
+        <button class="btn-primary-silver btn-sm" id="nextSectionBtn" type="button">Siguiente ✦</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal / Cierre Emocional Final -->
+  <div class="finale-overlay" id="finaleModal" hidden role="dialog" aria-modal="true" aria-labelledby="finalePhrase">
+    <div class="finale-backdrop" id="finaleBackdrop"></div>
+    <div class="finale-card">
+      <button class="close-btn" id="closeFinaleBtn" type="button" aria-label="Cerrar">✕</button>
+
+      <div class="finale-moon-badge" aria-hidden="true">☾ ✦ ☽</div>
+      <p class="finale-kicker">SIEMPRE PARA TI, MI KOALITA</p>
+
+      <h2 class="special-phrase-finale" id="finalePhrase">IN THIS WORLD IT'S JUST US</h2>
+      <div class="phrase-divider" aria-hidden="true"></div>
+      <p class="finale-spanish" id="finaleSpanishPhrase">
+        No importa cuántos días pasen ni lo grande que sea el cielo: en este mundo, somos tú y yo.
+      </p>
+
+      <div class="finale-milestones">
+        <div class="milestone-chip">
+          <span class="milestone-label">Primera conversación</span>
+          <strong>18 de septiembre de 2026</strong>
+        </div>
+        <div class="milestone-chip">
+          <span class="milestone-label">Aniversario oficial</span>
+          <strong>3 de octubre de 2026</strong>
+        </div>
+      </div>
+
+      <p class="finale-signature">Hecho con todo mi cariño para Mati 🖤</p>
+
+      <div class="finale-actions">
+        <button class="btn-ghost-silver" id="backToUniverseBtn" type="button">Seguir explorando</button>
+        <button class="btn-primary-silver btn-sm" id="restartJourneyBtn" type="button">Volver al inicio ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio (sin fuente por defecto hasta que se proporcione el archivo correcto) -->
+  <audio id="songAudio" preload="metadata"></audio>
+
+  <script src="data/content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
